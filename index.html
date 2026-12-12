@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Centrale Emergenze Call</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: un solo cartello di sicurezza giallo, come il manifesto stampato: intestazione, titolo, poi i tre passi in colonna (nome, fungo rosso, risposta). */
+:root {
+  --bg: #eceeea;
+  --note: #49524c;
+  --sheet: #f7b500;
+  --sheet-dot: #dfa300;
+  --ink: #17191a;
+  --ink-soft: #4d4a3c;
+  --paper: #fbfaf3;
+  --red: #c1121c;
+  --red-hi: #ef5a4c;
+  --red-lo: #7a0a12;
+  --cap-mark: #fff4ec;
+  --counter-bg: #141615;
+  --counter-fg: #f3f0e4;
+  --shade: rgba(23, 25, 26, .26);
+  --f-sign: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+/* Il cartello resta giallo in entrambi i temi, come un cartello vero: cambia solo il muro dietro. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #151718; --note: #b3bbb5; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #151718; --note: #b3bbb5; color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.wrap {
+  max-width: 492px;
+  margin: 0 auto;
+  padding-block: 24px 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- il cartello ---------- */
+.sheet {
+  color: var(--ink);
+  background-color: var(--sheet);
+  background-image:
+    radial-gradient(circle, var(--sheet-dot) 1.3px, transparent 1.6px),
+    radial-gradient(circle, var(--sheet-dot) 1.3px, transparent 1.6px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.sheet.hit { animation: shake .28s linear; }
+@keyframes shake {
+  20% { transform: translateX(-4px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-2px); }
+  100% { transform: none; }
+}
+.hazard {
+  flex: none;
+  height: 22px;
+  background: repeating-linear-gradient(-58deg, var(--ink) 0 13px, var(--sheet) 13px 26px);
+}
+.hazard.top { border-bottom: 4px solid var(--ink); }
+.hazard.bottom { border-top: 4px solid var(--ink); }
+.body { display: flex; flex-direction: column; gap: 24px; padding: 20px 22px 26px; }
+
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.pill {
+  background: var(--red);
+  color: var(--paper);
+  border-radius: 999px;
+  padding: 4px 14px 5px;
+  font-family: var(--f-sign);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.brand {
+  display: flex;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  box-shadow: 4px 4px 0 var(--shade);
+  padding: 6px 10px;
+}
+.brand img { display: block; width: 99px; height: 27px; }
+
+.intro { display: flex; flex-direction: column; gap: 10px; }
+.eyebrow {
+  margin: 0;
+  font-family: var(--f-sign);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0;
+  font-family: var(--f-sign);
+  font-weight: 700;
+  /* la larghezza utile del cartello divisa per la larghezza del titolo in em */
+  font-size: min(86px, calc((100vw - 76px) / 4.9));
+  line-height: .96;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.claim { margin: 0; font-weight: 600; font-size: 18px; line-height: 1.3; text-wrap: balance; }
+
+/* ---------- i tre passi ---------- */
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
+.steps > li { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.step { display: flex; align-items: center; gap: 10px; margin: 0; }
+.step b {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f-sign);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1;
+}
+.step label, .step span {
+  font-family: var(--f-sign);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.15;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+#who {
+  width: 100%;
+  min-width: 0;
+  font: 500 20px/1.2 var(--f-body);
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  padding: 11px 13px;
+  box-shadow: 4px 4px 0 var(--shade);
+}
+#who::placeholder { color: var(--ink-soft); opacity: .8; }
+#who:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.station { display: flex; justify-content: center; padding: 4px 0 2px; }
+.estop {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+  max-width: 100%;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.estop:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+.estop svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.plate-disc { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.ring-text {
+  font-family: var(--f-sign);
+  font-weight: 700;
+  font-size: 15.5px;
+  letter-spacing: .14em;
+  fill: var(--ink);
+}
+.cap-shadow { fill: var(--ink); opacity: .3; transition: opacity .1s, transform .1s; transform-box: fill-box; transform-origin: center; }
+.cap { transform-box: fill-box; transform-origin: center; transition: transform .1s ease-out; }
+.cap-collar { fill: var(--red-lo); }
+.cap-arrow { fill: none; stroke: var(--cap-mark); stroke-width: 5; stroke-linecap: round; opacity: .9; }
+.cap-head { fill: var(--cap-mark); opacity: .9; }
+.estop:hover .cap { transform: translateY(-1px); }
+.estop:active .cap, .estop.latched .cap { transform: translateY(3px) scale(.95); }
+.estop:active .cap-shadow, .estop.latched .cap-shadow { opacity: .14; transform: scale(.93); }
+.estop.rearm .cap { animation: rearm .45s ease; }
+.estop:disabled { cursor: not-allowed; }
+.estop:disabled svg { filter: grayscale(.9); opacity: .55; }
+.estop:disabled .cap, .estop:disabled .cap-shadow { transform: none; }
+@keyframes rearm {
+  0% { transform: translateY(3px) scale(.95) rotate(0deg); }
+  55% { transform: translateY(1px) scale(.975) rotate(34deg); }
+  100% { transform: none; }
+}
+
+.result {
+  min-height: 142px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 11px;
+  box-shadow: 5px 5px 0 var(--shade);
+  padding: 18px 16px;
+}
+.stamp {
+  margin: 0;
+  font-family: var(--f-sign);
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.1;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--red);
+  border: 3px solid var(--red);
+  border-radius: 5px;
+  padding: 2px 14px 4px;
+  transform: rotate(-4deg);
+}
+.stamp.slam { animation: slam .22s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes slam { from { transform: rotate(-4deg) scale(1.7); opacity: 0; } }
+.line {
+  margin: 0;
+  font-family: var(--f-sign);
+  font-weight: 600;
+  font-size: clamp(23px, 6.2vw, 28px);
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.line.idle { font-family: var(--f-body); font-weight: 500; font-size: 18px; line-height: 1.4; color: var(--ink-soft); }
+.line.calling { letter-spacing: .04em; text-transform: uppercase; animation: ring 1s ease-in-out infinite; }
+@keyframes ring { 50% { opacity: .45; } }
+.line.pop { animation: pop .25s ease-out .08s both; }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } }
+
+.counters { margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.counters div { flex: 1 1 150px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.counters dt {
+  font-family: var(--f-sign);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.counters dd {
+  margin: 0;
+  background: var(--counter-bg);
+  color: var(--counter-fg);
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .18em;
+  text-indent: .18em;
+  text-align: center;
+  padding: 6px 4px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.rule { margin: 0; text-align: center; font-size: 14px; line-height: 1.35; text-wrap: balance; }
+.note { margin: 0; text-align: center; color: var(--note); font-size: 14px; text-wrap: balance; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet.hit, .estop.rearm .cap, .stamp.slam, .line.pop, .line.calling { animation: none; }
+  .cap, .cap-shadow { transition: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="sheet" id="panel" aria-labelledby="panel-title">
+    <div class="hazard top" aria-hidden="true"></div>
+    <div class="body">
+      <div class="head">
+        <span class="pill">In caso di emergenza</span>
+        <span class="brand"><img src="data:image/webp;base64,UklGRmYkAABXRUJQVlA4WAoAAAAwAAAAtwEAdwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIbhQAAAHwxv+fKqf9/73OatyF4O5uxb2KpLg7qQF1wd9Q/eAVIFTwCu4t7m5pcIsAcU82a9k9Z+ZC9rzOzCRt2dv3eyEiJgD+H2GdXkDJCxHQfOCU6TO4v1PT6+DT6/vzT4vt/Ite8DYEzLhpI1TEzKZeBuOMfIWKeaOul+FVOxV1X1XvQvh9Kmx8uHfhHSIMmR/gVTCepcLKU41ehWp54lgHSl6FLqXiPOsJXsXRNnGut/MuzHKKc6iRd2GtS5yN1bwK+oOyMGRJsFch8AoRRv7E4FWofV8c61TwKnZJpcJmDPYuDM8U524P78J7BeIcqeldWGIVxrZE8ioYNrlEIcmvgVcx+CARRT4U4V2oe5aKavkQIKRLH85d6/hK7LoP8fx63z4tDP/uDPX6eHxl8JAh/f7BOiUI87A6QJvTyZwfJpz8qr7EakeaanLy6uB/d4EfJ3tMTUtLO/kPNvCRMF9LAM0fU+7E9miskdFpitwZ9u8u+GuKvPsPNjVTlLIYAIi5x49SqsT91wmY/+9gVokg5P8AAEwXiQhUHi79t/H/d2BY7hLkcWQ5aYtbCFrU8jlY0EYqZtkM8PipUwy63vD8q/peQU5X89TLKkhKA057Ip8DNT0jRv4Eg6fQVEEKRnHaH/McqPMtIZT4aFD9SZDSOc+/Xk4T4lpXUO8riH3x868RFgFI3nt6hOmBGKWznnsZ3lYEsK0JBewMWYjCcc+9AhdS/vKRpoCufl+InJ7PvaLiBXjYA/DGT90ipNd/7lVrD7+iWJ0GaHJdhAfB/5mS/7GaXOZmH68HraYZpQKc0/1nSvvHapfKy/WhD2ivs4Pw2wLPvXrY+JCShaHAcsAdwu0LoSRJ+tchSf9wkiSAfijlSvK+rgJMzZ/mEV6TBZH8arbs2LVv395dO7So4SuGKaJei7bt2rdtUb+Kn8TCp1GnTp06de7iMYBBUKuOnjt16tTaj4khomHrjp179+3dpWPrBmF60Xybde6kHsGkZsdO6s30jMzRDVt36Nyjb5/unTq0rBdm4OHzAReS/VkUMA5bbuPVQwhjmwlfHniQY7HbbSXZd/cvGtPKzCuo24RZ607deZKe/uTu2d+/iHstRtJUZU1+YWFhcanHgQxib+V4zC0oLLhQXVvAC2M+WXchKafEZreV5CSdi39vSGODUA3/KilUH8lkUUah+uFABlLVl6fM+/ViUnax1W6zFmU9PBn/4YjmJmaBK7hkvRsCzGtuInzcdQTQd/36dJ6bUKScc2JhRxMHqero1dcKXISqEtny6LeP2xs1GD+1UGS8Nv1CO1V3/6HXEjHyu4u5ZYRiifPZnwu6+AjU+BRFjmeyxE7VLwRrMveZu/VesYtQLFEcGccWDwtiFLqdx/0h/sCx7k7CpcCfX4351+2EaiWWK3PCmQWM3P3ERahWpejyF00kFLxyF3MrUFPVPwjCPgnw5oFbU8sI1a5Yri9vKlWIN3id89Wga7X0ZimhLIkj5ffhfkyiLrFT/mpvAK51dyg8bkm8DsTuKlIoS6VodyCjWpvSXYSyVCyXhphQ1fcTRE5vTd2uU2RedVzo6qcuQtkSa+Lb+oowndcZI8487IqVUOauZz81YlEtk5n1qzDgHbXWzWEn8Mp5SijzXQYmvbIoR8dyA0b6shRh+0LTlBLMbkC3TqJcyd6wSuIHByvjzFLKl9zqq9fW0M2GOG+O8QP+kZ9ny8y+4sbVOdeozW9qNuWq7K6GgP7JRE054qshZJmCIKMwxleSKWf5TDN9pbDGycjwtoNyzxhh1vQiYULSN7XXgYiBU6+WsZpUkUjqy5KWoBnphA8l++ojqpxR1MidjhqaHqPIwjCE6dUEhRd1/9lWX3lJr1iogLmjDFreoizzd40KBkENHdZmsiFdKhJ17a2hIeCNZEJ5O/9ooCYttavRvJk46ZUszG+gru95Tqb8nTubSZVWw2tUyKx+WhYzKD32di0JxI0cu7OEhaNahaIZ03Qow6uJCtXqdilaSPGSMBV4JRfh+sUP5fuhG0FiEfW2llERS1dGCfa+OLqvbBrkkrQHD58VuYmWpBe1bNfkODO9uQmE1tWbdMCqLdtUsdy/VkU1OOimWGK/+v0Hk8dPm7PhbhmGkidD9SohtxDkdENUlW0UmRat5v9RCdVILHePHTx2r5RooNljjGLNEqfxFYKRH/74Tmzvrt16D5r61fESVEJ/k5ZrGpzHJ9bzBeFNNYdtLyIaroMgSv6hb94cMXDk/DMOHLnVB2Oca6dYed/g+mG+RoPRP7Lp1EtuBJX3NVCB7xE0tT+qaQpmk49ay8cERcrOvd+tQY1qNRr2nJMo48jl6mLNEWdaFkUW/9g+wiwBAEimoJo9l6cRT+R0VwNoLcSQ/J9b66Ci1nwvwYXaLkjxvKoSeDQPua1gqPVNCVG3gGKT+gLaf74LQd1vmVV6YFwfGRG6YTKCDNWpmFdRfNooM6gHfGxHUfpZxYtnoot3I6xfGgEvNdriKKfsbQSao93liOIofLxzQlUJKrKx1exjTwodCin3jRDK486AbXlOxiiLfNR0P1Kkc08d0Do2m6jRC/VUDJkIuqkawryaIpMag2qDIpTzYE3At/vbjUoNqnCbXCwidxPEg0jQHPBFASW2HQ1AexciOwuf3jr+w9h6Rqj4vk3Gfnv8drrFTd4UgST1A3zXNAxdGaTWtATh2FMfNBum5SDcY/SeYBUmsSMi9A6CrI9U+4piHVsiQWvz024MnVjhNjOpd4QiTwBD89dlxevrAcPR9w+u+Wx42zAJKksprP2EpX897idC4UwfDdIy1HfBKtJKqi6f7yZpg9ClDjW6z0+lrwtROsqg1tGJcEwzqQQkYZRDDUGzvk8iwZwwczuJmStMoxOYe3UYQOjBZVWB5cKbv80a2DgAKk19RPthH6zY+3cjAZTN1UFrQ5lJtVREepwJWLY5iyhurBJ6B0GWh6gtpMg7nUG1n4x51N+gDfzezscUtubV4CjmC2Fq/UUQ9vUtdNqgcTAw3UXKCh6e27pgYC1DJeDTZNzyA9dTChxyRnUBngzWa9JnY75XG2NTkw9UBaa+n9nUyNsq5hUIeqG2iv4qZnN1tSUUKX8XASzrHSIIx/u86h7GLBYmaCuGWE68Xc+gifVtSikl7pL0xC1TGhgqVo1pO+9m22Ra/kaUAL/XAO33MGvDPEnr3GqFH0psoHeiGt2honu1DFHSTfJU24FwfGBS0Z/DpA2RmBg+K0LIW3WVkLTYhqDEnZe4YUqrIB0/U0k5Sikhbnv2vtFBFcbca0u2XSaEet4fxs/yvsTgNuancE+B14laSidgXGUr4pkK1E9EkI+NniYTRNLLoFrtCeZ4XWDbLRFBEoIqIRj+FEMpIW57ccrhb0Y2C+RT26XimWSt6ByqF8+n1htXyghFxwfyu/0iiNEumaqSrEUff7bwc89LV3r+bt26dRvuErWyKiqhK4kaPebvQbeDqpNDNdS65yDKVukYBe2R1WhSqwr2h5tJxAkFhVQKLqyc0KF6sFli04NqJnkb+0dLYpmbvXvJRTWSBT78TjcTZGiGmpikg4phVCmisK6HmCSEbZlBbUwhInc6sF5iRaT1r2C7ZCYQl8+mPLHf+eXtXvWCdAwmaqOUpMf39BHI0HjmWRfVLMcZ+B2uwyKBxfR8sWh/FWh3DUEmeXg9H/F0OKi/V4JI7s/szTxEzgSBVnAipzDBG9zMypP8I58PqqrXtIgFpcrtb+oLE/PGMSdlaIsFfn/WYHGRxbwSwUaqRa0hanSfBADStw415UJNxAIr4k57ZrHpiIKZAsVzUo4YEFBrs5MHpVRO++N1fy1b2FBqO/SaUQhTj03pCmWZ1kuA/TEsLrD4xirYaDXDG4WI/AgACD+pqDnW6BHf2BCJzZj1foIo/KjyOISCOl9lEy6Uuh/O9sdJ51hR973pfgIEvXPXQSjThPaVx2LRXleD7tcRZDAA9HpA1AqGAXKJHdOc3dPKD0IHHrISLpQULjagAu4zoyTvo0BuURtthDI+3Ljy+J9FsB6IqF+JGl0PAB8WUPVHUZiFVsSddswGpCPyZ1ZWoAsdcsLKhVLnTFSddHaUWhdF8DF1vk/Zb65eebxfgCAiuuoipI8tiCdB4L9FQawD7CcWRHJ/ZnG5iJwJlRYA6BovPJVS6JAJYUTz22C65vCgjoUhPEInPKPsyfKQCnKexegshD3hIttzp7FHfBHQ6zFRs/aCNuepujIQNbkIkTudlfR/VkTaawL9yMJ4gA8AGOpPWHXgWmqhUyEs3PFmxPBCLtQ+y4ddtdmZhIM8y1RBTrDokop4+lpVtlFh2BDARpxU1MoWwOhniMww1Ct5COcqI6OQPTLicUtehzCbWZgOcivvU2/wpyv/OJ9qkTWRxJaI90r5UMtbBla1F2cTytEaBxXkEIvoRKKWGwdiS0vsasrByC/KEBsB3TgdQY/XYdQ1kaqTG6Gcah3E7GThf1RB/MmuvC6kzfD3VpzPl3E0aypiqZMTTR/GqOrPRZRr2rBKYH2EJ90fbjXX78FiQb8cNXJn9B6qLvfG+SViModJTIzzihHuPyROUdswCUYGDa8TNfdWHReP/s0G/JBNUPYlOhXDJpmXcqUxk6C1Vsr3Vt9KYHOUJ4izq5GHAwQL+luN5ux8gEg142AjRl4TzaTxCQXheB84+cYriKI2DCZlUHX7chBRFz7+Psq9zkcl5CDhRZwrfRgYfnBRzmfbVgJbolWq56lR9+YYsWAFwm11I1aDxnEYmtVfx8A83UaRJS15SbMtCNcavaYqO2RE0RQhAIxfODDyZn+VOmcp/8eDJU2mRYTy3le3MoFNRI0Wf+QjVk9FDS2/rCXSgqHH62uTOt+l2EsGXjDoEVGjGUP0Gnw/LqDI9KZafGqGsYFJuRj3el+VTgkCKFtra/H7wE55kw0hFeUgm7YlCJoxJYCFPrqlDyNzEpP7MVrgZ4Ihv9bVIrU7RrHKVOBW9S8ZQW7GBqCCZzyl2L16nK7OgpRvq0osTAttGPtSncqgRwLQnIkmnHF0GuEmL9dXlO1spF8IgqZ/FKVJFx279sYYiQ0sYfJ9oKZORRiq/NHZgDL1O0pQyeH8pE+LEJTc/aieXkXfcEEmxbpeB7S+129OWvp9K702XcczBJPzNqhOzRSB7KyF63lVodwts6GibGUDLVIw1LouNgAlRY5dl6LQpH6M2rsZOIbqNfluIhhKLs+soVcxNJp1j6LlOcAPGl5TEJQW7nq/dZDJYAzu+Ol+J0WfDkAFxiUQSqn76Ed19BpMXXbZKZLc7aw22yICLRqkx9TdVUb5Z06tZAzv2zGUpO58q4ZJKqcP7Lj0eKZCKaX3GrMxJjC42Qw0S50eoSgpOrXipZhA/+B6o366aKP4C3VEkOJsKEosNw7t3bPv8E07xRe/ANiGa/OoZ+vZtQPCDCqST9vVN10UK+/wVzEtLROC/ByMCPjYSgV8NLCSgZpbFAwlct79S9u+/GTuj8cSU2yEeiTbzUzgCwbrI7WB3wdlKEqJ7dm9W7duP8hyEoovHmkQAQL24iilpDzVqHyuR+hfPmknKpQ402+fWj2tb7fu/T/ZfiPJTijaPhJUfVfJQtCMumpSt3QiQsILlY30wgWCKU/kMqfTpRCKLJjKpoOsyTFTxwBq/argmMvLw0EIqJqlhenpGFA3T86UKZ4oLru1tNTqlAnVesVHzfytWww6Xi1yLxXybN3KBmDAPUUDS3KhGpPoq5ru9AOmnc7L/Ij7QBMQBHoVE04kpa+E0A1KVTSwJ6UdQV2aVSLIDrWZshDkz0Ah9kax2MJOGnrDzS37LSb+nxMNytaqbODlyzIvUnakEwhjmJRFuCjJY02A1Q9LdImR+xZgYx8LkunjqcETKqR7s06InWEsfmIH8OoxhVPZif4SC91LJRos8/SMpNcuEk7uw91AHAj8NI1wUFLe8ge8bsBxpwAkY7YJVe2AIgZp6UG/gYppXQKVwa+aoM3PVi72VR2BbaOzGh68Csy7b3VxccS3AZEg8v0kwkx5NNkfNLdfUcKN3Hk3GNDSxCIx6DQPvUsFKfygUtgWowmipl9XmJELEyKBcchinHIkhh3U+vQJYUYS34gEsSB42N8yq3OvmoBh6Nh9ZXwch18JAI1+PwnyQznzESpo5rBKYUdVbWBsODud0eMpdSRgrRtZiCr9WuIA5jYrLIyefdRQD6KBocEqhYltXk0JmEoxfdcXc7g7rJoONPvtF+NwudfyREntUlkBmGIWFWlT7o4P1wPHtldRaa8AX3P9HyxEk5I8I9oIDPkBmFtf0ube3doEzCWfqCFnFSbuw22D9MBS+l+Jm/C7JQGYN7pFeVCbwxEb8vdQFqvt6rbfYpgAgL7truziUofL7XY5bZaipP9VlYBv6Hq7R5vNZrNeDOEEAIbW61OLii1Wm81WainOv/F+tA7Y+s+y2Ww2a2n5h4wA9O1351ldCimvlJXmbGymA976OtOPpRcWW0ptNput1FJckLKhjx8w17XaeDMpPYPzNT1Az1tUUJLgy6FrLLKDkUX3ONWpozr4sAIAQ0T36Ss2boxfMLSRnw74t58SFxcXN2FwbGzsoA4gpM4c0bTXoNiB3RqFGCVgrm8UGxsb+2qn8q2ZAUhBfVaduf733wnXji7r7CuBmDpTeKMXBsbGDurWOMyoA7664OYvvsb5RQl8vigVRT6o4/CfXDIYTUa9BP/cTY8SUVxrwasojcmiojpnexcivlOEsY3yLrS+RIUt7eJdeK1EnOLqXgX9BCLOE1+vgv9sKu5ZyasQtkqgTeBVjNkt0HzvQp3LAo3xLjROF6iDd6GdWxxXpFdBF0vFzTR5FQzvCnQZvIrmbwVa7l3w3SOOta93ISBBnB2R3oWgImEed5e8C/XdgihPx5nAu/gSEYLYr43zBS9jnJO/vfjZldUd9OBt7DaH/2czhjTzAe+jzsBfr4P/by1WUDggAg4AAHBUAJ0BKrgBeAA+MRiJQyIhoRMJvhAgAwSyt3wv1luiV34A2wBT9/7v++A/Ij8ku0+5z8JczvzHmN8a/477Ruwt6gH6U81f/gPZf+vn7Ve7H/mf9V7EP2K9gD+b/2zrPP3A9gD+N/2b0t/2J+Cf9vv3M+BT9eP/f1gHCxf5vuR/2fmPxjtHzs7doeAlfh8cNSeNfvIvqnls9JDNZ+h+oF/KP751Wv3O/////+Bj9ZgJp8yXcgbh6Lmd0ehUbw1+LpqN4a/F01GjUAIxa3mIvVy+yYGm20c1eKM6PiwcqlVtR57P4qN4a/FzSbwheX1E49hsvzLIuP3PR/hg7E8Bbk0Yhdk/brJphzL2vDcIb+wu/TBlS0hRlHPdtiSVOfBsRFgUzxb9l7+BYCXoCBrxUvLXlOsvJZo4v1ahmNQ41a0cjN/gEyHqnUOa4CcX4sTug2HrvL8yYMNvYtu7hhxKjaySMWPqtCO7F9TINP4E6mjj8+PfPGNtVx9tnnU+C0HrfqpoEyd7Av40LTsudImKYoPaRLJ12ESxoVMZXJbUFVKY9T5lke2L4xXDee8WOgPeQYYiq193rHuaESNxBPDtVL0vp30wlIEqGwtVDlT7rYL3PhrhEShyFySrYbzrGZVkAIRHtgAMQe19x+U5OTs37p0KZRdFVIHU2vqcz0q6/71D6uwCi60Bd75tv4LosmKEBC6/W0Gn25BnlVhaw6uUO3iBXvtdUiDfVmCyJC10Gy96btkxOMOu9fCZECrx9kP+26F5ekhULto1RURrgxlYvM8OXt8UiNjvbNL5GRn9HXS/GFM8oM6g6eN9rM2IzGtbVP/jMmZ0K47NRQ3s11hGgtXmwv4h9MbQpcrKNQtglZsSklPD3Kfww7nRh78EYlKauAxXEATj2MWFRvDWgAD+/W4Xo7IruiQfGnizB/hNem/rTZ5a8rYxnRJeseHL5sgMtvtQP/A0N5pu3LttC+OSySRaL76iWWcDH4UgzkXJTBg8YV8JkvthuwCTu8H4GzOZWiYEGhVsSmCR4CqmuATabFZ5GRsw7xLpbavNVUQCb8kb1nD5ta97MJ1L+yXuHB4hTWh88+G0f/+aC727z5V2HZs9zlN0/nd1lj+Kpl2IAAAAABf+26piBMNER1ANp69K3qa1FvrE7+dI7XBlNN2q0L64SYTj7uPIc3uCaQCwvk23wYqitfIBpGu3JpUGXIDBmDyj9UR26llNhIde4Lm2AFY6k1u4Mjj3ooV9f27A/T0ZSVmroDB5cy/uQcnVQA5vChg/Ld+QkRGvU40P5ZFHOENehPBSKGohHi7xNerVcTRPRTP+UZ+72d4StH+iV2tTSKMR2h76gHZFLFqh/b97apNOHTZSngUQaRuY70tznOaEEpilYuLY9cBGHxxiHcNpQmyqwhtir+5aoAABtq9CmWoDJTP+jC1ehAIjxfV0AiV0anGHFQybDMBSe+YgbBWJ0RP0lm6WU1pOVOw7pCFOBDMphokJtBJ9jqx1f86suzwpf8NbFlFDB9jLq3/P4vRLcFGd+fn+25PeXH/7jNG/bbx7tPv6Rmpcsn455TK2sHhSsauve4kf/w3yXGHWITlRYe0vP/Z+aidda9LB3SS6CZkJrIiIlwGKh/PQT7v/+1ch7DcrA71FIFMPScT5aHWMgLwM4pvO3zIJKRvjkg10yaRo8Me2ETf9QJJjqL2lUTz+HSIL9XZFFv3AwKldhfBpm8hLhl6YJOq0/F587eOJoRWxV0l4F8QLC7QUH6I7XfdFIsT1f7qvaLVs6+qT4H+OsJVbTqVbBtN8kjx2/mIzugvzo0YVKbrfSKpSmKR0fpvXFmDYoaYZH3Rft4A6HD1cmGX3oFqZe0+elKdVwlDJK6YJan9JB32UXsJtL5riomkn9JB2W/duDcjJJptStbhIXnbXcuE1rqVb9jAf7xSt6igqnXW8gPbfGmGRoWw43ios/2IeQ3WMflXiEggbR5NnSRodCStvRpr803P0uw8K8kgeLCBKVzb/8HOh9JpUrw7dmya1m73/3picrtS+dl2JTIVhk5X0RmmSZi8bif+xhg4WtdSMP61yCZhlykWHv/3Z8a/tvYO9I/EfyP+BKYtc5Rm9giWH1VBGf8FtuWJ50yI2wVKVwsAD7jeaC3KK/+6iIKNUS68Ej4IXGXBXSuS/aeF5x3a3mVis5n3Og1Ly8QzZSCMVaVI7YeM9be8el8mngywTV1wuxvGITTsP/us9vJ3Zj/iCWwXbMB2J54yRMUlI9gwu93J2T5v+UhX8/D4R3vRFLF/cPloHudmfrdy1hHlvJZdpyiGlcWZJqTWuL7hvPtQ1h9aJJApxFwCD+TUTPxKkluyF1tklsscZLT/4fs4OXlx5WQ2FE0yPx+pXVgM0Inmp9VoBKDPl3pKk12j3/4EMjom9Hx7UdbvtP3BOm8BirRGB+xoJgRUtdJjK9OsbQNA6+l4uXy0l7veGdeX2rmhR5nzemj1qhQjjY+tzL9Eskn41smWunqYz9vjh+lY3RS9UHcpx4wYBGuvtOqmNofU9fc54W0Xsa5raYJ9YDQxEzplRFXXmCi2TparM8i1D24M4Axvi9LGHvfxY/X/Uv15gAIPXTxQpyyDmmOL10JPJ1nCu1XCz+l9+MiUCXUNsEqEB+hgkW7EoDpFPHoLTZmAkLH96KNXydYh3yE1FsNIqqLKQrIFzr5bpAlpNSJEYNtCUPejHzWDgj5ERzOgmBw9Qtmru0tEwbYzNjIHqO6vkaufBMPWD7Q1m91xJCW5AtjenOgiWJa/jV58toBb9fUoEVHaiRfiKGp4OL+WGo7//tbLuPVLu9P/wl6+o8twKXfClA/EiYJogdNGwR6uUVnh0oki/U5HAqI5awgdlcTpbTibOIINUdPfEZqUYxUmg4+6pbcaoML6PSS86g9ON1b4eGm5G9GOrYxKPbR+xCdXMBIcWPGYIiUUhUerxjcnHP62WE0WPuSrTk5A3Fo1vqoVFd+lhJ1RV8gl+kmvQATOEo75BBz3eae5f4IuDn0CGXFIhp2OHSCePVIOIilUGnneKmxnoaxwNMGBzyhE0CJDtnbUzCyW/kYoStEkYKnUS3pqsQ6YjdQoo8dADNLy//z367r5xFr92nxWQv7s/KyY7Yeqs0J7FIDsyoXB/wylsICeIao4J+RzjSIRCi9CVKd/dM3dgAKPKpa2lXg9GeqvyhN2xjMpJqLgfohEFK8Eys87DW6rlqHCcgU7Ad5nJUo6k424//zAfwwD9G/6CRDR3oMUf8EWrJJSOhsuU9jVX616e5gCjEpjuFCcBV5qB7UzCdwPp8pL9hPX3tnTs5W68PJhSs6unIl6mq6vqD8dq4pDRgorkoa4TZuegMUdiCy3MBOaey6G+cTdpZAhBXM7CjweWP/yMdpl/DQSEaD0ViuU6NU1RAUfk8m42uYyj/a7qIoHTBpivXzTWsZbv/5M03DsYoMUlTAmehuvjMfdL6ViJzYrB3WjL2c8hIYrr3zIfClW9Nc9iYmDUVeLp55Ues18VGZ5qA4B5Tv5aIPz7cna21NcVJYbG5jo2iUsiQqau7u/KPCPk98DhOSHgbeCtwiQ949B9932TmC33XD6CwPwAUFB8gTCcsHYMeaTap2j5fVy6HuOXENMovuIucRA4jOZ9pUgI9RyO1YIB/ykHOQS1qZef/+Hc6X1f3ByjivFUnw1VaUeE/rJ/qgFpdyUZNbhgPUF+dUkoGiZyDMcJGfGDxhZxGTKbrV1lSMiQuifmX7+PX9S5Mp0vVj9iQYGyJFHi6CAG/cFRdfoxWE5I7W8utnN++3EZil8igS4rOLeOcVGMGmUQ4/Ns/PxVFJ1rMxEx9n37LHtQDaTEX1/KCm5cDnx9PJ74l5uBbE68V1Vg2J2FUQjbF5OrgeL2XTJgLPJ8IYfaFUSI0az+/8utLr8BfS1Id1Je/AnAL7RmdhWkULDlo3XJLtGMQSrIUIxox3Cgq+FIp/peP83NL3PAuakxTjb+cBcpNAz/lTFPItM5BlsR4Wh5cPI8qyPwhem9fFaDQvfR8DCmKAc5979dr70sWyn9MlEIre3NDPtozyRqE8Q8cbC5GcGsyOT0cWo+8azGif22Fi5vvNuWKZG00fa48fBRzhfCCrCs2Ux8nNP96Tl1jfsCBNFfKKbwxq72ct+qSwWO88Khdljm4N0eYig6sOpITbddSWp0G9ZqLRFKJxbxxhjK1w4MwwOYBh8EmQW7T0ArjzXrF1lqGNHVESwk1QOViEmaXCwdtAziq/wJYKrFr9u/8uokbBQAEKbdcTHOkbt+aH2cnCl5MfC5wabwd3B1ccjUGg8tgsQhr0LpSeJ3XKD+ckgILI2ZCRASRae4kBnOa1E/7tiQxP7wMFVHL2ezXv0+I8zfddmjMaARNR4NqIPA8RI+PNGmzBjF/7JkcewIJVOGDJy/Z8MySd2SvvU8IvTBPUrchAXKFpnFtsdtfiGu4oLWwPgF0YXRmppSzIz17X5o8jPN8XTjels3aT7uhTDv3cj/Au/B9DmRVmfvRzeeIFoFKrcjR2E/mg90ozygV5yN+lRFPK2Tn/H3s/+pikGQDBnC93TABTGKnX0GLobUntWHf32fZAr+zTfgd8nG8fu+gUjOKqCcB2Fn3uhQvQq4d6C29NGnzNn/HPho0R7h9aEskgqePYAAAAAAAErIAAAAAAMXlixAWZV67Uobsr71N30X9Tbrs8Gylok+CXf+jILv+riKlaxyrnGCa4/X+KKKqVV53/f10WshqNbeJfdnewAAAAAAAAA=" alt="Hevolus" width="99" height="27"></span>
+      </div>
+
+      <div class="intro">
+        <p class="eyebrow">Centrale Emergenze Call</p>
+        <h1 id="panel-title">Urgentissimo</h1>
+        <p class="claim">Pulsante di emergenza per chiamare un collega. Premere solo in caso di urgenza.</p>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <p class="step"><b aria-hidden="true">1</b><label for="who">Scrivere il nome del collega</label></p>
+          <input id="who" type="text" maxlength="30" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Nome del collega">
+        </li>
+        <li>
+          <p class="step"><b aria-hidden="true">2</b><span>Premere il fungo rosso</span></p>
+          <div class="station">
+            <button class="estop" id="estop" type="button" disabled aria-label="Chiama il collega con urgenza" aria-describedby="line">
+              <svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+                <defs>
+                  <radialGradient id="capfill" cx="38%" cy="30%" r="78%">
+                    <stop offset="0" style="stop-color: var(--red-hi)"></stop>
+                    <stop offset=".5" style="stop-color: var(--red)"></stop>
+                    <stop offset="1" style="stop-color: var(--red-lo)"></stop>
+                  </radialGradient>
+                  <path id="ringpath" d="M24 120a96 96 0 1 1 192 0a96 96 0 1 1 -192 0" fill="none"></path>
+                </defs>
+                <circle class="plate-disc" cx="120" cy="120" r="116"></circle>
+                <text class="ring-text"><textPath href="#ringpath" textLength="594" lengthAdjust="spacing">CHIAMATA D'EMERGENZA • PREMERE IN CASO DI URGENZA •</textPath></text>
+                <ellipse class="cap-shadow" cx="120" cy="131" rx="76" ry="74"></ellipse>
+                <g class="cap">
+                  <circle class="cap-collar" cx="120" cy="120" r="73"></circle>
+                  <circle cx="120" cy="120" r="67" fill="url(#capfill)"></circle>
+                  <path class="cap-arrow" d="M81.9 98A44 44 0 0 1 153.7 91.7"></path>
+                  <path class="cap-head" d="M163 104.5 147 96.6 160.5 86.8z"></path>
+                  <path class="cap-arrow" d="M158.1 142A44 44 0 0 1 86.3 148.3"></path>
+                  <path class="cap-head" d="M77 135.5 93 143.4 79.5 153.2z"></path>
+                </g>
+              </svg>
+            </button>
+          </div>
+        </li>
+        <li>
+          <p class="step"><b aria-hidden="true">3</b><span>Attendere la risposta</span></p>
+          <div class="result" role="status" aria-live="polite">
+            <p class="stamp" id="stamp" hidden>Non disponibile</p>
+            <p class="line idle" id="line">Nessuna chiamata in corso.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="rule">Non azionare senza necessità. Per tutto il resto vale la regola di sempre: se può aspettare un’ora, scrivi.</p>
+    </div>
+    <div class="hazard bottom" aria-hidden="true"></div>
+  </section>
+  <p class="note">Il nome che scrivi resta su questa pagina: non viene salvato né inviato.<span id="truth" hidden> Nessuna chiamata parte davvero: per un’urgenza vera, telefona.</span></p>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const use = (name) => {
+    try {
+      const c = window.claude;
+      if (!c || typeof c.use !== "function") return Promise.resolve(null);
+      return Promise.resolve(c.use(name)).catch(() => null);
+    } catch (e) { return Promise.resolve(null); }
+  };
+
+  // La scusa assurda per cui il collega cercato non può rispondere.
+  // Frasi senza participi, aggettivi o pronomi concordati con {nome}: valgono per chiunque.
+  const EXCUSES = [
+    "Gli alieni hanno rapito {nome}. Restituzione prevista giovedì.",
+    "{nome} sta negoziando la pace con i piccioni del cortile.",
+    "{nome} è in orbita. Rientro previsto dopo il prossimo rilascio.",
+    "{nome} sta insegnando a un polpo a usare SharePoint.",
+    "{nome} ha smarrito l'uscita dell'IKEA. Nel 2019.",
+    "{nome} fa da giudice a una gara di sguardi tra gatti.",
+    "Un drago custodisce la scrivania di {nome}. Vuole un ticket.",
+    "{nome} è in riunione con una versione di sé dal futuro. Senza agenda.",
+    "{nome} sta scavando un tunnel verso la macchinetta del caffè.",
+    "{nome} ha vinto un torneo di morra cinese. Ritira il premio in Mongolia.",
+    "{nome} aspetta che la stampante finisca di pensare.",
+    "I Templari hanno convocato {nome}. Loro sì, con l'agenda.",
+    "{nome} sta traducendo il manuale della lavastoviglie in elfico.",
+    "{nome} è dentro un quadro del Seicento e non trova l'uscita.",
+    "{nome} sta pilotando una mongolfiera sopra il parcheggio.",
+    "Un mago ha trasformato {nome} in un file ZIP. Estrazione in corso.",
+    "{nome} sta contando i granelli di sabbia della spiaggia. È a metà.",
+    "{nome} ha un duello a mezzogiorno con la fotocopiatrice.",
+    "{nome} sta addestrando una colonia di formiche al metodo agile.",
+    "Il Bianconiglio ha portato via {nome}. Dice che era tardi.",
+    "{nome} sta scalando la pila delle mail non lette. Campo base a quota 3.000.",
+    "{nome} è al telefono con Atlantide. Prende male.",
+    "{nome} sta doppiando un documentario sui bradipi. In tempo reale.",
+    "Il frigo dell'ufficio ha eletto {nome} portavoce degli yogurt scaduti.",
+    "{nome} cerca l'inizio di un rotolo di scotch. Da martedì.",
+    "{nome} ha un appuntamento con il Kraken. Per un preventivo.",
+    "{nome} sta riavviando il router con la forza del pensiero.",
+    "Un circo ha scritturato {nome} per domare i fogli Excel.",
+    "{nome} sta ancora cercando il tasto «Qualsiasi».",
+    "{nome} è in letargo fino al prossimo sprint.",
+    "Una delegazione di pinguini ha chiesto udienza a {nome}. Hanno la precedenza.",
+    "{nome} sta spiegando il cloud a una nuvola vera. Non si capiscono."
+  ];
+
+  const state = {
+    lock: false, my: 0, others: 0, uid: null, db: null, canWrite: true, writing: false, dirty: false,
+    sample: null, sampleOff: false, pauseUntil: 0, fetching: false,
+    freshExcuses: [], excuseOrder: [], shown: []
+  };
+
+  // ---------- contatore ----------
+  const LS_KEY = "cec.my";
+  try { const v = parseInt(localStorage.getItem(LS_KEY), 10); if (Number.isFinite(v) && v > 0) state.my = Math.min(v, 99999); } catch (e) {}
+  const saveLocal = () => { try { localStorage.setItem(LS_KEY, String(state.my)); } catch (e) {} };
+  // Lo scherzo si svela solo a chi ha premuto: la riga che dice la verità.
+  const reveal = () => { $("truth").hidden = false; };
+
+  // ---------- battute ----------
+  function shuffled(n) {
+    const a = Array.from({ length: n }, (_, i) => i);
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function nextExcuse() {
+    if (state.freshExcuses.length) return state.freshExcuses.shift();
+    if (state.excuseOrder.length === 0) state.excuseOrder = shuffled(EXCUSES.length);
+    return EXCUSES[state.excuseOrder.shift()];
+  }
+  function nextLine(name) {
+    const template = nextExcuse();
+    state.shown.push(template);
+    if (state.shown.length > 16) state.shown.shift();
+    return template.split("{nome}").join(name);
+  }
+  // Il nome scritto nel campo non entra mai nella richiesta: Claude scrive solo modelli con {nome}.
+  function buildPrompt() {
+    return [
+      "Scrivi battute per una pagina-scherzo interna a un'azienda.",
+      "La pagina ha un grande pulsante rosso d'emergenza. Un collega scrive il nome di chi vuole chiamare con urgenza all'ultimo momento e preme il pulsante: la chiamata parte, ma la pagina risponde «Non disponibile» seguito da una riga. Tu scrivi quella riga.",
+      "",
+      "Contesto, utile solo per capire lo scherzo (linee guida aziendali): si chiama solo per emergenze vere, cioè cliente fermo, produzione giù o una scadenza che salta nelle prossime ore. Se può aspettare un'ora, si scrive: chat per una domanda veloce, post sul canale per il progetto, mail per gli esterni. I meeting durano 25 o 50 minuti, hanno un obiettivo e un'agenda, e obbligatorio è solo chi ha qualcosa da fare. I file si mandano come link, mai come allegati.",
+      "",
+      "La riga da scrivere è la scusa assurda e surreale per cui il collega cercato non può rispondere (per esempio: rapito dagli alieni). Scrivi il nome del collega come segnaposto letterale {nome}, una sola volta per frase. La frase deve funzionare per una persona di qualsiasi genere: nessun participio, aggettivo o pronome concordato con {nome}. Usa il presente, verbi con l'ausiliare avere, oppure {nome} come complemento. Fantasia libera e innocua (animali, creature mitiche, spazio, oggetti dell'ufficio che prendono vita, imprese inutili), tono serissimo, una o due frasi brevi, massimo 90 caratteri.",
+      "",
+      "Per tutte: niente emoji, niente punti esclamativi. Nessuna persona, azienda o cliente reali. Niente malattie, incidenti, morte, reati, vita privata o sentimentale, aspetto fisico, età, origine, religione, soldi; niente che metta in cattiva luce il collega; niente volgarità.",
+      "",
+      "Esempi di scuse, da non riusare:",
+      EXCUSES.slice(0, 6).map((l) => "- " + l).join("\n"),
+      "",
+      "Già mostrate, da non ripetere:",
+      (state.shown.length ? state.shown : ["(nessuna)"]).map((l) => "- " + l).join("\n"),
+      "",
+      "Rispondi solo con un oggetto JSON: {\"scuse\": [12 stringhe]}."
+    ].join("\n");
+  }
+  function takeStrings(list, into, max, mustHaveName) {
+    const seen = new Set(state.shown.concat(into));
+    (Array.isArray(list) ? list : []).forEach((v) => {
+      if (typeof v !== "string") return;
+      const s = v.replace(/\s+/g, " ").trim().slice(0, max);
+      if (s.length < 8 || seen.has(s)) return;
+      if (mustHaveName !== (s.indexOf("{nome}") >= 0)) return;
+      seen.add(s);
+      into.push(s);
+    });
+  }
+  async function refill() {
+    if (!state.sample || state.sampleOff || state.fetching || Date.now() < state.pauseUntil) return;
+    if (state.freshExcuses.length >= 4) return;
+    state.fetching = true;
+    try {
+      const raw = await state.sample.json(buildPrompt(), { cache: false });
+      if (raw && typeof raw === "object") {
+        takeStrings(raw.scuse, state.freshExcuses, 140, true);
+      }
+    } catch (e) {
+      const code = e && e.code;
+      if (code === "rate_limited" || code === "upstream_error") state.pauseUntil = Date.now() + 120000;
+      else if (code !== "invalid_json" && code !== "empty_completion" && code !== "refused" && code !== "cancelled") state.sampleOff = true;
+    } finally { state.fetching = false; }
+  }
+
+  // ---------- pressione ----------
+  const CALL_MS = 1300; // quanto "squilla" prima della risposta
+  function retrigger(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  function press() {
+    const name = $("who").value.replace(/\s+/g, " ").trim().slice(0, 30);
+    if (state.lock || !name) return;
+    state.lock = true;
+    const btn = $("estop"), stamp = $("stamp"), line = $("line");
+    btn.classList.remove("rearm");
+    btn.classList.add("latched");
+    state.my = Math.min(state.my + 1, 99999);
+    saveLocal();
+    // Passo 3: attendere la risposta. La chiamata "squilla", poi arriva il timbro.
+    stamp.hidden = true;
+    line.classList.remove("idle", "pop");
+    line.classList.add("calling");
+    line.textContent = "Chiamata in corso…";
+    retrigger($("panel"), "hit");
+    refill();
+    setTimeout(() => {
+      line.classList.remove("calling");
+      line.textContent = nextLine(name);
+      stamp.hidden = false;
+      retrigger(stamp, "slam");
+      retrigger(line, "pop");
+      reveal();
+      btn.classList.remove("latched");
+      btn.classList.add("rearm");
+      state.lock = false;
+    }, CALL_MS);
+  }
+  $("estop").addEventListener("click", press);
+  $("who").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); press(); }
+  });
+  // Il pulsante è armato solo quando c'è un nome.
+  const syncArmed = () => { $("estop").disabled = !$("who").value.trim(); };
+  $("who").addEventListener("input", syncArmed);
+  syncArmed();
+
+  // ---------- avvio ----------
+  if (state.my > 0) reveal(); // chi ha già premuto lo scherzo lo conosce
+  use("sample").then((s) => { state.sample = typeof s === "function" && typeof s.json === "function" ? s : null; });
+})();
+</script>
+</body>
+</html>
