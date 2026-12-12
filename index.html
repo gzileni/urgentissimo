@@ -369,7 +369,7 @@ h1 {
 
   // La scusa assurda per cui il collega cercato non può rispondere.
   // Frasi senza participi, aggettivi o pronomi concordati con {nome}: valgono per chiunque.
-  const EXCUSES = [
+  let EXCUSES = [
     "Gli alieni hanno rapito {nome}. Restituzione prevista giovedì.",
     "{nome} sta negoziando la pace con i piccioni del cortile.",
     "{nome} è in orbita. Rientro previsto dopo il prossimo rilascio.",
@@ -524,6 +524,16 @@ h1 {
   const syncArmed = () => { $("estop").disabled = !$("who").value.trim(); };
   $("who").addEventListener("input", syncArmed);
   syncArmed();
+
+  // ---------- battute dal file battute.json (generate con scripts/genera-battute.mjs) ----------
+  fetch("battute.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      const list = data && Array.isArray(data.battute) ? data.battute : [];
+      const valid = list.filter((v) => typeof v === "string" && v.split("{nome}").length === 2 && v.length <= 140);
+      if (valid.length >= 8) { EXCUSES = valid; state.excuseOrder = []; }
+    })
+    .catch(() => {});
 
   // ---------- avvio ----------
   if (state.my > 0) reveal(); // chi ha già premuto lo scherzo lo conosce
