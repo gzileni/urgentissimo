@@ -1,0 +1,17 @@
+# Funzione che genera le battute in tempo reale. Pubblicala con: npx wrangler deploy
+name = "urgentissimo"
+main = "worker/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Siti che possono chiamare la funzione, separati da virgola.
+ALLOWED_ORIGINS = "https://gzileni.github.io"
+# Impegno di Claude: low, medium, high. Più alto = battute migliori, più lente e più care.
+EFFORT = "high"
+
+# Al massimo 6 richieste al minuto per indirizzo IP.
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1001"
+simple = { limit = 6, period = 60 }

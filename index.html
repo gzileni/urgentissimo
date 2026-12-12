@@ -368,40 +368,48 @@ h1 {
   };
 
   // La scusa assurda per cui il collega cercato non può rispondere.
-  // Frasi senza participi, aggettivi o pronomi concordati con {nome}: valgono per chiunque.
+  // Ironia da segreteria; frasi senza participi o aggettivi concordati con {nome}: valgono per chiunque.
   let EXCUSES = [
-    "Gli alieni hanno rapito {nome}. Restituzione prevista giovedì.",
-    "{nome} sta negoziando la pace con i piccioni del cortile.",
-    "{nome} è in orbita. Rientro previsto dopo il prossimo rilascio.",
-    "{nome} sta insegnando a un polpo a usare SharePoint.",
-    "{nome} ha smarrito l'uscita dell'IKEA. Nel 2019.",
-    "{nome} fa da giudice a una gara di sguardi tra gatti.",
-    "Un drago custodisce la scrivania di {nome}. Vuole un ticket.",
-    "{nome} è in riunione con una versione di sé dal futuro. Senza agenda.",
-    "{nome} sta scavando un tunnel verso la macchinetta del caffè.",
-    "{nome} ha vinto un torneo di morra cinese. Ritira il premio in Mongolia.",
-    "{nome} aspetta che la stampante finisca di pensare.",
-    "I Templari hanno convocato {nome}. Loro sì, con l'agenda.",
-    "{nome} sta traducendo il manuale della lavastoviglie in elfico.",
-    "{nome} è dentro un quadro del Seicento e non trova l'uscita.",
-    "{nome} sta pilotando una mongolfiera sopra il parcheggio.",
-    "Un mago ha trasformato {nome} in un file ZIP. Estrazione in corso.",
-    "{nome} sta contando i granelli di sabbia della spiaggia. È a metà.",
-    "{nome} ha un duello a mezzogiorno con la fotocopiatrice.",
-    "{nome} sta addestrando una colonia di formiche al metodo agile.",
-    "Il Bianconiglio ha portato via {nome}. Dice che era tardi.",
-    "{nome} sta scalando la pila delle mail non lette. Campo base a quota 3.000.",
-    "{nome} è al telefono con Atlantide. Prende male.",
-    "{nome} sta doppiando un documentario sui bradipi. In tempo reale.",
-    "Il frigo dell'ufficio ha eletto {nome} portavoce degli yogurt scaduti.",
-    "{nome} cerca l'inizio di un rotolo di scotch. Da martedì.",
-    "{nome} ha un appuntamento con il Kraken. Per un preventivo.",
-    "{nome} sta riavviando il router con la forza del pensiero.",
-    "Un circo ha scritturato {nome} per domare i fogli Excel.",
-    "{nome} sta ancora cercando il tasto «Qualsiasi».",
-    "{nome} è in letargo fino al prossimo sprint.",
-    "Una delegazione di pinguini ha chiesto udienza a {nome}. Hanno la precedenza.",
-    "{nome} sta spiegando il cloud a una nuvola vera. Non si capiscono."
+    "Grazie per aver chiamato {nome}. La tua urgenza è importante per noi: resta in linea per i prossimi 60 minuti.",
+    "{nome} ha visto il tuo nome sul display e ha fatto due conti: può aspettare un'ora.",
+    "{nome} ti ha già risposto in chat. Martedì scorso.",
+    "{nome} è nella riunione di preparazione alla riunione di allineamento. Primo punto: decidere l'agenda.",
+    "La tua chiamata per {nome} è in coda dopo due «ASAP», un «urgentissimo» e un «quando puoi, ma subito».",
+    "{nome} sta ancora aprendo il tuo allegato da 48 MB. Siamo al 12%.",
+    "Lo stato di {nome} dice «Disponibile». Si tratta di un refuso.",
+    "{nome} è in una call da 25 minuti. Iniziata ieri alle nove.",
+    "{nome} ha ricevuto quattordici chiamate urgenti oggi. Nessuna lo era.",
+    "{nome} apprezza molto la tua urgenza e la custodirà con cura insieme alle altre 37.",
+    "{nome} ti richiamerà con la stessa urgenza con cui hai preparato l'agenda.",
+    "{nome} ha letto «urgente» e ha sorriso con tenerezza.",
+    "Per {nome} la tua urgenza è importantissima. Infatti l'ha messa in calendario per giovedì prossimo.",
+    "{nome} ha visto che chiami dalla scrivania accanto e ha deciso di risponderti per iscritto.",
+    "{nome} ha attivato la modalità aereo. Non ha nessun volo.",
+    "{nome} sta condividendo lo schermo con la call sbagliata. Di nuovo.",
+    "La segreteria di {nome} ti invita a riassumere l'urgenza in tre righe. Per iscritto.",
+    "{nome} ha girato la tua urgenza sul canale del progetto. Hanno messo tutti un pollice.",
+    "{nome} è nell'unico angolo del parcheggio senza campo. Ci va apposta.",
+    "{nome} cerca il link della call nella mail, nella chat, nel calendario e nel cestino.",
+    "Il calendario di {nome} è pieno fino a giugno. Lo hai riempito tu.",
+    "{nome} ha scritto «arrivo» quattro minuti fa. Sta ancora cercando le cuffie.",
+    "{nome} ha il microfono in muto. Da marzo.",
+    "{nome} ha detto «ci sentiamo dopo». Il dopo non è ancora cominciato.",
+    "{nome} sta compilando il modulo di richiesta per una chiamata urgente. Pagina 3 di 7.",
+    "{nome} ti richiama appena finisce questa riunione e le quattro successive.",
+    "{nome} rispetta le linee guida e aspetta un'ora. Riprova tra 58 minuti.",
+    "{nome} sta rinominando un file in «definitivo_v7_ok_questo». Non disturbare.",
+    "Nella rubrica di {nome} il tuo numero è salvato come «Urgente (non rispondere)».",
+    "{nome} ha un blocco di concentrazione in calendario. Da tre anni.",
+    "{nome} guarda il telefono vibrare con grande serenità.",
+    "{nome} ha appena chiuso una call che poteva essere una mail. Ha chiesto un minuto di silenzio.",
+    "{nome} ha un'emergenza vera: il caffè è finito.",
+    "{nome} sta ancora rispondendo al «ci sei?» delle 9:02.",
+    "Risposta automatica di {nome}: «Se può aspettare un'ora, scrivi. Se non può, scrivi lo stesso.»",
+    "{nome} è dentro una call senza agenda. Ne uscirà più forte.",
+    "{nome} ha convocato una riunione per capire se la tua urgenza è urgente. Esito: scrivi.",
+    "{nome} ha risposto a tutti, anche a chi non doveva. Sta gestendo le conseguenze.",
+    "{nome} aspetta che si carichi la presentazione. Slide 2 di 94.",
+    "{nome} sta valutando la tua urgenza con la massima serietà. Tempo stimato: un'ora."
   ];
 
   const state = {
@@ -440,22 +448,24 @@ h1 {
   // Il nome scritto nel campo non entra mai nella richiesta: Claude scrive solo modelli con {nome}.
   function buildPrompt() {
     return [
-      "Scrivi battute per una pagina-scherzo interna a un'azienda.",
-      "La pagina ha un grande pulsante rosso d'emergenza. Un collega scrive il nome di chi vuole chiamare con urgenza all'ultimo momento e preme il pulsante: la chiamata parte, ma la pagina risponde «Non disponibile» seguito da una riga. Tu scrivi quella riga.",
+      "Sei l'autore comico di un gioco per i colleghi di un'azienda italiana.",
+      "Nella pagina c'è un grande pulsante rosso di emergenza. Un collega scrive il nome di chi vuole chiamare con urgenza e preme il pulsante. La chiamata squilla, poi arriva il timbro «Non disponibile» seguito da una riga: la scusa per cui il collega cercato non può rispondere. Tu scrivi quelle righe.",
       "",
-      "Contesto, utile solo per capire lo scherzo (linee guida aziendali): si chiama solo per emergenze vere, cioè cliente fermo, produzione giù o una scadenza che salta nelle prossime ore. Se può aspettare un'ora, si scrive: chat per una domanda veloce, post sul canale per il progetto, mail per gli esterni. I meeting durano 25 o 50 minuti, hanno un obiettivo e un'agenda, e obbligatorio è solo chi ha qualcosa da fare. I file si mandano come link, mai come allegati.",
+      "Lo scherzo nasce dalle regole aziendali: si chiama solo per emergenze vere. Se può aspettare un'ora, si scrive. Le riunioni hanno sempre agenda e obiettivo; i file si mandano come link, non come allegati.",
       "",
-      "La riga da scrivere è la scusa assurda e surreale per cui il collega cercato non può rispondere (per esempio: rapito dagli alieni). Scrivi il nome del collega come segnaposto letterale {nome}, una sola volta per frase. La frase deve funzionare per una persona di qualsiasi genere: nessun participio, aggettivo o pronome concordato con {nome}. Usa il presente, verbi con l'ausiliare avere, oppure {nome} come complemento. Fantasia libera e innocua (animali, creature mitiche, spazio, oggetti dell'ufficio che prendono vita, imprese inutili), tono serissimo, una o due frasi brevi, massimo 90 caratteri.",
+      "L'arma è l'ironia: tono cortese e impeccabile da segreteria, con la stoccata sotto. Il bersaglio è l'urgenza finta di chi chiama e le manie della vita d'ufficio, mai il collega cercato. Tecniche: antifrasi detta con serietà assoluta; un dettaglio minimo e preciso che smonta tutto (un orario, una percentuale, «Da marzo.»); la seconda frase, brevissima, ribalta la prima e la parola che fa ridere è l'ultima; rovesciare la colpa su chi chiama; prendere le regole alla lettera. Dettagli veri e riconoscibili: «ci sei?», «rispondi a tutti», il muto, il link della call perso, file «definitivo_v7».",
       "",
-      "Per tutte: niente emoji, niente punti esclamativi. Nessuna persona, azienda o cliente reali. Niente malattie, incidenti, morte, reati, vita privata o sentimentale, aspetto fisico, età, origine, religione, soldi; niente che metta in cattiva luce il collega; niente volgarità.",
+      "Da evitare: assurdo casuale senza aggancio all'ufficio (alieni, draghi, polpi, maghi), spiegare la battuta, aggettivi enfatici, punti esclamativi, emoji, cattiveria vera, iniziare sempre con «{nome} sta».",
       "",
-      "Esempi di scuse, da non riusare:",
-      EXCUSES.slice(0, 6).map((l) => "- " + l).join("\n"),
+      "Regole fisse: il segnaposto letterale {nome} compare esattamente una volta. La frase funziona per una persona di qualsiasi genere: nessun participio, aggettivo o pronome concordato con {nome}; chi chiama è «tu». Al massimo 110 caratteri. Nessuna persona, azienda o cliente reali; niente malattie, incidenti, morte, reati, vita privata, aspetto fisico, età, origine, religione, soldi, politica, volgarità.",
+      "",
+      "Esempi del tono giusto, da non riusare:",
+      EXCUSES.slice(0, 13).map((l) => "- " + l).join("\n"),
       "",
       "Già mostrate, da non ripetere:",
       (state.shown.length ? state.shown : ["(nessuna)"]).map((l) => "- " + l).join("\n"),
       "",
-      "Rispondi solo con un oggetto JSON: {\"scuse\": [12 stringhe]}."
+      "Scrivi mentalmente molte bozze e tieni solo le 12 più ironiche. Rispondi solo con un oggetto JSON: {\"scuse\": [12 stringhe]}."
     ].join("\n");
   }
   function takeStrings(list, into, max, mustHaveName) {
@@ -485,6 +495,28 @@ h1 {
     } finally { state.fetching = false; }
   }
 
+  // ---------- battute in tempo reale (funzione Cloudflare, indirizzo in config.json) ----------
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  let apiUrl = "", apiPending = null, apiOff = false;
+  function refillApi() {
+    if (!apiUrl || apiOff || apiPending || state.freshExcuses.length >= 2) return;
+    apiPending = fetch(apiUrl, { cache: "no-store" })
+      .then((r) => { if (r.status === 403 || r.status === 404) apiOff = true; return r.ok ? r.json() : null; })
+      .then((data) => {
+        (data && Array.isArray(data.battute) ? data.battute : []).forEach((v) => {
+          if (typeof v === "string" && v.split("{nome}").length === 2 && v.length <= 140 && !state.shown.includes(v)) state.freshExcuses.push(v);
+        });
+      })
+      .catch(() => {})
+      .finally(() => { apiPending = null; });
+  }
+  // Se la battuta nuova è in arrivo, il telefono squilla ancora un po' (al massimo 8 secondi).
+  const waitFresh = () => (state.freshExcuses.length || !apiPending ? Promise.resolve() : Promise.race([apiPending, sleep(8000)]));
+  fetch("config.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((c) => { if (c && typeof c.api === "string" && /^https:\/\//.test(c.api)) { apiUrl = c.api; refillApi(); } })
+    .catch(() => {});
+
   // ---------- pressione ----------
   const CALL_MS = 1300; // quanto "squilla" prima della risposta
   function retrigger(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
@@ -504,7 +536,8 @@ h1 {
     line.textContent = "Chiamata in corso…";
     retrigger($("panel"), "hit");
     refill();
-    setTimeout(() => {
+    refillApi();
+    Promise.all([sleep(CALL_MS), waitFresh()]).then(() => {
       line.classList.remove("calling");
       line.textContent = nextLine(name);
       stamp.hidden = false;
@@ -514,7 +547,8 @@ h1 {
       btn.classList.remove("latched");
       btn.classList.add("rearm");
       state.lock = false;
-    }, CALL_MS);
+      refillApi();
+    });
   }
   $("estop").addEventListener("click", press);
   $("who").addEventListener("keydown", (e) => {
